@@ -1,0 +1,30 @@
+{
+  "name": "ecommerce-server",
+  "version": "1.0.0",
+  "description": "Backend API server for e-commerce portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "set NODE_TLS_REJECT_UNAUTHORIZED=0 && nodemon server.js",
+    "prisma:generate": "set NODE_TLS_REJECT_UNAUTHORIZED=0 && prisma generate",
+    "prisma:migrate": "set NODE_TLS_REJECT_UNAUTHORIZED=0 && prisma migrate dev --name init",
+    "db:seed": "node prisma/seed.js"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.12.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.13"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "prisma": "^5.12.1"
+  }
+}
