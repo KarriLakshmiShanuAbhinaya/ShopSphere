@@ -58,9 +58,9 @@ const Cart = () => {
       <div className="cart-layout">
         <div className="cart-items-wrapper">
           {cartItems.map(item => {
-            const imgUrl = item.product.imageUrl.startsWith('/') 
-              ? `http://localhost:5000${item.product.imageUrl}` 
-              : item.product.imageUrl;
+            const imgUrl = item.product.imageUrl.startsWith("/")
+  ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${item.product.imageUrl}`
+  : item.product.imageUrl;
 
             return (
               <div key={item.id} className="cart-item-row">

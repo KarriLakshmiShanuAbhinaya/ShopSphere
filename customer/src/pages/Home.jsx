@@ -105,9 +105,9 @@ const Home = () => {
       ) : (
         <div className="product-grid">
           {products.map(product => {
-            const imgUrl = product.imageUrl.startsWith('/') 
-              ? `http://localhost:5000${product.imageUrl}` 
-              : product.imageUrl;
+           const imgUrl = product.imageUrl.startsWith("/")
+  ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${product.imageUrl}`
+  : product.imageUrl;
 
             return (
               <div 

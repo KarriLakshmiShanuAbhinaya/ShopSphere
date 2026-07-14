@@ -64,8 +64,11 @@ const ManageProducts = () => {
       adminPhone: product.adminPhone,
       adminEmail: product.adminEmail
     });
-    setEditImagePreview(product.imageUrl.startsWith('/') ? `http://localhost:5000${product.imageUrl}` : product.imageUrl);
-    setEditImageFile(null);
+setEditImagePreview(
+  product.imageUrl.startsWith('/')
+    ? `${import.meta.env.VITE_API_URL.replace('/api', '')}${product.imageUrl}`
+    : product.imageUrl
+);    setEditImageFile(null);
   };
 
   const handleEditChange = (e) => {
