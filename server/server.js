@@ -19,7 +19,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve static uploaded product images
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-
+app.get('/api', (req, res) => {
+  res.json({
+    success: true,
+    message: 'ShopSphere API is running'
+  });
+});
 // Routes
 app.use('/api/admin', adminRoutes);
 app.use('/api', customerRoutes);
