@@ -76,16 +76,24 @@ const sendAdminOrderNotification = async (order, items) => {
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-  tls: {
-    rejectUnauthorized: false, // Only for local development
-  },
-});
+    const smtpHost = process.env.SMTP_HOST;
+    const smtpPort = parseInt(process.env.SMTP_PORT, 10) || 587;
+    const smtpSecure = process.env.SMTP_SECURE === 'true' || process.env.SMTP_SECURE === '1';
+
+    const transporterConfig = {
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+      tls: {
+        rejectUnauthorized: false, // Only for local development or self-signed certs
+      },
+    };
+
+    const transporter = nodemailer.createTransport(transporterConfig);
 
     await transporter.sendMail({
       from: `"E-Commerce System" <${process.env.SMTP_USER}>`,
