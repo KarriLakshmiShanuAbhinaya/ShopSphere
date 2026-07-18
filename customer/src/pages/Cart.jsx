@@ -3,6 +3,13 @@ import { useCart } from '../context/CartContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowRight, ChevronLeft } from 'lucide-react';
 
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const apiHost = apiUrl.replace('/api', '');
+const buildImageUrl = (url) => {
+  if (!url) return '';
+  return url.startsWith('/') ? `${apiHost}${url}` : url;
+};
+
 const Cart = () => {
   const { cartItems, loading, updateQuantity, removeFromCart, cartSubtotal } = useCart();
   const navigate = useNavigate();
@@ -58,9 +65,7 @@ const Cart = () => {
       <div className="cart-layout">
         <div className="cart-items-wrapper">
           {cartItems.map(item => {
-            const imgUrl = item.product.imageUrl.startsWith("/")
-  ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${item.product.imageUrl}`
-  : item.product.imageUrl;
+            const imgUrl = buildImageUrl(item.product.imageUrl);
 
             return (
               <div key={item.id} className="cart-item-row">

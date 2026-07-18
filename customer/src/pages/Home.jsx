@@ -4,6 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { Search, Eye, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const apiHost = apiUrl.replace('/api', '');
+const buildImageUrl = (url) => {
+  if (!url) return '';
+  return url.startsWith('/') ? `${apiHost}${url}` : url;
+};
+
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
@@ -105,9 +112,7 @@ const Home = () => {
       ) : (
         <div className="product-grid">
           {products.map(product => {
-           const imgUrl = product.imageUrl.startsWith("/")
-  ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${product.imageUrl}`
-  : product.imageUrl;
+            const imgUrl = buildImageUrl(product.imageUrl);
 
             return (
               <div 

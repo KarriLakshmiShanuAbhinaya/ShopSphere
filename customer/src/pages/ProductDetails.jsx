@@ -4,6 +4,13 @@ import { customerApi } from '../services/api';
 import { useCart } from '../context/CartContext';
 import { ChevronLeft, ShoppingCart, RefreshCw, CheckCircle, AlertOctagon } from 'lucide-react';
 
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const apiHost = apiUrl.replace('/api', '');
+const buildImageUrl = (url) => {
+  if (!url) return '';
+  return url.startsWith('/') ? `${apiHost}${url}` : url;
+};
+
 const ProductDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -80,9 +87,7 @@ const ProductDetails = () => {
     );
   }
 
-  const imgUrl = product.imageUrl.startsWith("/")
-  ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${product.imageUrl}`
-  : product.imageUrl;
+  const imgUrl = buildImageUrl(product.imageUrl);
 
   const totalPrice = product.price * quantity;
 

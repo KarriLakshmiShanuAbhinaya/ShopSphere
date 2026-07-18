@@ -1,4 +1,16 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const DEFAULT_API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
+
+const parseJsonResponse = async (res) => {
+  const text = await res.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid JSON response from server (${res.status})`);
+  }
+};
+
 const getHeaders = () => {
   const token = localStorage.getItem('customerToken');
   return token ? { 'Authorization': `Bearer ${token}` } : {};
@@ -11,8 +23,8 @@ export const customerApi = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, phone, email, password, confirmPassword })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Registration failed');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Registration failed');
     return data;
   },
 
@@ -22,8 +34,8 @@ export const customerApi = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phone, password })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Login failed');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Login failed');
     return data;
   },
 
@@ -33,15 +45,15 @@ export const customerApi = {
     if (category) query.append('category', category);
     
     const res = await fetch(`${API_URL}/products?${query.toString()}`);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch products');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch products');
     return data;
   },
 
   getProductDetails: async (id) => {
     const res = await fetch(`${API_URL}/product/${id}`);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch product details');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch product details');
     return data;
   },
 
@@ -54,8 +66,8 @@ export const customerApi = {
       },
       body: JSON.stringify({ productId, quantity })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to add to cart');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to add to cart');
     return data;
   },
 
@@ -63,8 +75,8 @@ export const customerApi = {
     const res = await fetch(`${API_URL}/cart`, {
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch cart');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch cart');
     return data;
   },
 
@@ -77,8 +89,8 @@ export const customerApi = {
       },
       body: JSON.stringify({ quantity })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to update quantity');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to update quantity');
     return data;
   },
 
@@ -87,8 +99,8 @@ export const customerApi = {
       method: 'DELETE',
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to remove from cart');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to remove from cart');
     return data;
   },
 
@@ -101,8 +113,8 @@ export const customerApi = {
       },
       body: JSON.stringify(shippingDetails)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to checkout');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to checkout');
     return data;
   },
 
@@ -110,8 +122,8 @@ export const customerApi = {
     const res = await fetch(`${API_URL}/orders`, {
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch orders');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch orders');
     return data;
   }
 };

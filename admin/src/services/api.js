@@ -1,4 +1,15 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const DEFAULT_API_URL = 'http://localhost:5000/api/admin';
+const API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
+
+const parseJsonResponse = async (res) => {
+  const text = await res.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Invalid JSON response from server (${res.status})`);
+  }
+};
 
 const getHeaders = () => {
   const token = localStorage.getItem('adminToken');
@@ -12,8 +23,8 @@ export const adminApi = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Login failed');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Login failed');
     return data;
   },
 
@@ -21,8 +32,8 @@ export const adminApi = {
     const res = await fetch(`${API_URL}/dashboard`, {
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch dashboard stats');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch dashboard stats');
     return data;
   },
 
@@ -30,8 +41,8 @@ export const adminApi = {
     const res = await fetch(`${API_URL}/products`, {
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch products');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch products');
     return data;
   },
 
@@ -41,8 +52,8 @@ export const adminApi = {
       headers: getHeaders(), // Note: Do not set Content-Type header when sending FormData; the browser sets it automatically with the boundary
       body: formData
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to create product');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to create product');
     return data;
   },
 
@@ -52,8 +63,8 @@ export const adminApi = {
       headers: getHeaders(),
       body: formData
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to update product');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to update product');
     return data;
   },
 
@@ -62,8 +73,8 @@ export const adminApi = {
       method: 'DELETE',
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to delete product');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to delete product');
     return data;
   },
 
@@ -71,8 +82,8 @@ export const adminApi = {
     const res = await fetch(`${API_URL}/orders`, {
       headers: getHeaders()
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch orders');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to fetch orders');
     return data;
   },
 
@@ -85,8 +96,8 @@ export const adminApi = {
       },
       body: JSON.stringify({ status })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to update status');
+    const data = await parseJsonResponse(res);
+    if (!res.ok) throw new Error(data?.error || 'Failed to update status');
     return data;
   }
 };
